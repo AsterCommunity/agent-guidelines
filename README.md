@@ -1,6 +1,6 @@
 # Agent guidelines
 
-The rules the AsterCommunity org hands to its coding agents — implementation, review, and coordination. They encode how we run multi-agent engineering rounds on the Forge, Drive, Yggdrasil and ACME codebases: what an agent must read before touching code, how work is validated and reviewed, and which working modes a lead or coordinator uses.
+The rules the AsterCommunity org hands to its coding agents — implementation, review, and coordination. They encode how we run multi-agent engineering rounds on the Forge, Drive, Yggdrasil and ACME codebases: what an agent must read before touching code, how work is validated and reviewed, and which working modes a lead or coordinator uses. (中文说明: [README.zh.md](README.zh.md))
 
 One file wins on conflict: `engineering-standards.md`. Product repo `AGENTS.md` files only add product, architecture and command detail; they never override it.
 
