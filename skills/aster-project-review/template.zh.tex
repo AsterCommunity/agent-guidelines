@@ -1,0 +1,252 @@
+% !TEX TS-program = tectonic
+%
+% Aster engineering-review report template.
+% Companion to the aster-project-review skill (SKILL.md, same directory).
+% Chinese-report variant. The report body is written in Chinese, so placeholder samples
+% below are Chinese. Use this variant for Chinese reports; the default
+% template.tex has English placeholder samples. The `% [FILL]` comments say what goes in
+% each section. Replace every placeholder before delivery. ASCII only inside
+% \code{} / \filepath{} / \ui{}.
+%
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.1cm, right=2.1cm, top=2.3cm, bottom=2.3cm}
+
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{mdframed}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+\definecolor{accent}{RGB}{32,92,130}
+\definecolor{warn}{RGB}{170,45,45}
+\definecolor{neutral}{RGB}{110,110,110}
+\definecolor{codebg}{RGB}{246,246,243}
+\definecolor{okgreen}{RGB}{24,120,72}
+
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent}
+
+% ---- Code / paths / identifiers ----
+% \code takes ASCII only; Chinese inside renders as boxes (ctex monospace)
+\usepackage{url}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+% \ui for short identifiers: handles underscores and slashes without ugly breaks
+\newcommand{\ui}[1]{{\spaceskip=0.5\fontdimen2\font
+  \def\_{\textunderscore\allowbreak}%
+  \texttt{#1}}}
+\newcommand{\filepath}[1]{\code{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!25},
+  breaklines=true, columns=fullflexible,
+  keepspaces=true, showstringspaces=false,
+  xleftmargin=0.5em, xrightmargin=0.5em,
+  aboveskip=0.6em, belowskip=0.6em
+}
+
+\setlist{itemsep=0.2em, topsep=0.4em}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+% ---- Header/footer (replace <项目名> with the reviewed project's name) ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{neutral}<项目名>工程化审查报告}
+\fancyhead[R]{\small\color{neutral}对照 Aster 工程标准}
+\fancyfoot[C]{\small\color{neutral}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---- Section titles ----
+\titleformat{\section}{\color{accent}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{accent}\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+
+% ---- Evidence box ----
+\newenvironment{evidencebox}{%
+  \begin{mdframed}[backgroundcolor=codebg, leftline=true,
+    linecolor=accent, linewidth=2.5pt, rightline=false,
+    innerleftmargin=0.8em, innerrightmargin=0.8em,
+    skipabove=0.8em, skipbelow=0.8em]%
+  \small\color{black!78}%
+}{\end{mdframed}}
+
+% ---- Verdict label: \grade{warn|okgreen|neutral}{verdict text} ----
+\newcommand{\grade}[2]{%
+  \begin{mdframed}[backgroundcolor=white, linecolor=#1,
+    linewidth=2.2pt, leftline=true, rightline=false,
+    innerleftmargin=0.8em, innerrightmargin=0.8em,
+    skipabove=0.6em, skipbelow=0.6em]%
+    \textbf{\color{#1}#2}%
+\end{mdframed}}
+
+% ---- Quote (reviewed project's README / comments, original language kept) ----
+\newenvironment{keepquote}{\begin{quote}\kaishu}{\end{quote}}
+
+% ---- Title: one-line verdict as main title, project + report nature below ----
+\title{\color{accent}\textbf{<一句定性,如:优秀的产品,欠债的工程>}\\[0.5em]
+\large <项目名>对照 Aster 工程标准审查报告\\[0.25em]
+\normalsize <可选:给维护者的一句话定位>}
+\author{AptS:1548（48）}
+\date{<YYYY 年 M 月 D 日>}
+
+\begin{document}
+\maketitle
+
+% ============ Evidence box ============
+% Required: repo URL, branch and HEAD, commit count, language line counts,
+% baseline files with their version dates, and the external-review declaration
+% (not a review of an Aster repository; does not imply AsterCommunity membership).
+\begin{evidencebox}
+\textbf{取证声明}。本报告依据 \code{<仓库 URL>}
+的本地 \code{<分支>} 分支（\code{HEAD = <sha>}，<YYYY-MM-DD HH:MM>），
+全仓 <N> 条 commit、<语言行数统计>。所有判断都给出
+文件路径与行号，加代码原文，不做无证据的估计。
+
+\textbf{评测基准}为 AsterCommunity 组织级工程规则：
+\filepath{agent-guidelines/engineering-standards.md}（<版本日期>）、
+\filepath{common-rules.md}（<版本日期>）。这份报告是\textbf{一次外部对照评估}，
+不是 Aster 仓库的 review，也不代表被审项目已进入 AsterCommunity。
+\end{evidencebox}
+
+\tableofcontents
+
+% ============ §1 What the project is ============
+% State what it does, in its own terms, plus core mechanisms; then "what it
+% does right" (praise needs file:line too), then the six-dimension verdict
+% table (verdict words: 合格/不合格/缺失, colored okgreen/warn/neutral).
+\section{这个项目是什么}
+
+% [FILL] Positioning: language, stack, 2-4 core selling points (with mechanism names).
+% [FILL] Status: commit time span, release state, real-and-runnable or not.
+
+\subsection{它做对了什么}
+
+% [FILL] 3-4 positives, each with mechanism description and file:line. Acknowledge
+% good design before the debts.
+
+\subsection{它在评分尺子上的总位置}
+
+% [FILL] Six-dimension verdict table, keep the column structure and coloring:
+% 产品方向 / 代码结构 / 测试 / 安全与协议 / 事实一致性 / 流程护栏
+\begin{longtable}{p{3.2cm}p{2.6cm}p{8.4cm}}
+\toprule
+\textbf{维度} & \textbf{判定} & \textbf{一句话} \\
+\midrule
+产品方向 & \textcolor{okgreen}{\textbf{合格}} & <一句话> \\
+代码结构 & \textcolor{warn}{\textbf{不合格}} & <一句话> \\
+测试 & \textcolor{warn}{\textbf{不合格}} & <一句话> \\
+安全 / 协议 & \textcolor{warn}{\textbf{不合格}} & <一句话> \\
+事实一致性 & \textcolor{warn}{\textbf{不合格}} & <一句话> \\
+流程护栏 & \textcolor{neutral}{\textbf{缺失}} & <一句话> \\
+\bottomrule
+\caption{六个维度初判（每节后面给出证据与做法）}
+\end{longtable}
+
+% ============ §2 The five engineering questions ============
+% Fixed rhythm per question: evidence box (mdframed, real stats + file:line) →
+% diagnosis → before/after code comparison (lstlisting) → learning point
+% (one portable lesson; the report's narrative signature).
+% Questions: test-proof / error-birthplace / state-change order / ownership /
+% regression guardrails.
+\section{工程化：把决定写进代码}
+
+产品能跑只说明今天是对的。工程化要把“当时为什么这么写”变成下一个
+维护者不用问、也不依赖记忆就能接住的东西。Aster 的标准把它压成两句
+能检查的话：
+
+\begin{keepquote}
+每条规则都要有脑子里的主人：编译器、类型、测试、CI、文档，按这个顺序从强到弱。
+代码应该让人“一眼看懂并同意”，而不是“改到没人再报错”。
+\end{keepquote}
+
+% [FILL] Q1: does a test prove this logic is correct?
+% Evidence box (real test counts and distribution) → table of untested core
+% logic (logic / location / consequence) → learning point.
+
+% [FILL] Q2: is the error handled where it is born?
+% Current state (stringification / swallowed-error counts) → enum +
+% exhaustive-match target shape → learning point.
+
+% [FILL] Q3: how often, and in what order, does state change?
+% Implicit-state evidence (if chains) → State/Event/next()/Effects table-driven
+% shape → learning point.
+
+% [FILL] Q4: is the ownership of this file / function clear?
+% Oversized files and multi-duty types → learning point.
+
+% [FILL] Q5: who stops the regression next time?
+% Guardrail status (lint / CI / signatures) → enforcement order
+% (compiler > clippy > CI guard > docs/review) → learning point.
+
+% ============ §3 Per-dimension review ============
+% Expand the six verdict-table dimensions. Factual accuracy = README/doc claim
+% falsification; security = a findings table (finding / evidence & impact);
+% a genuinely good design gets its own \grade{okgreen} box.
+\section{逐维度审查}
+
+% [FILL] Factual accuracy: doc claims vs implementation, README line + code line per item.
+% [FILL] Security & protocol correctness: findings table (finding / evidence & impact).
+% [FILL] Code structure & complexity: allow / mock / dual-track inventory.
+% [FILL] Error handling & runtime: swallowed errors, unwraps, bare threads, background tasks.
+% [FILL] Architecture & state: responsibility concentration and state sync; highlight via \grade{okgreen}.
+% [FILL] Process & compliance: signature ratio, conventional commits, LICENSE, CI coverage table.
+
+% ============ §4 Aster-rules comparison table ============
+% Three columns: Aster rule / evidence (file:line) / advice (actionable).
+% Rule names come from engineering-standards.md wording — don't invent your own.
+\section{Aster 规矩对照表}
+
+% [FILL]
+\begin{longtable}{p{4.6cm}p{4.4cm}p{4.6cm}}
+\toprule
+\textbf{Aster 规矩} & \textbf{现场} & \textbf{建议} \\
+\midrule
+<规矩名> & <file:line> & <动作> \\
+\bottomrule
+\end{longtable}
+
+% ============ §5 Falsified claims ============
+% Only claims in public docs that disagree with the code. Each: where the
+% claim is, where the implementation is, and both fixes (implement it, or say
+% the truth). Sorted by severity; prefer fewer, real ones.
+\section{挑刺：最值得改的“虚假声明”}
+
+% [FILL] One subsection per claim: claim location → actual implementation
+% (file:line) → the two possible fixes.
+
+% ============ §6 Seven transferable practices ============
+% From the positives and from Aster experience, action-first, stack-agnostic.
+\section{七条抄得走的实践}
+
+% [FILL] Numbered list, one portable practice each.
+
+% ============ §7 Conclusion ============
+% One paragraph on what is worth keeping, one on the missing engineering
+% layer, then the three highest-priority fixes.
+\section{结语：一个能跑的产品，和一个能被维护的工程}
+
+% [FILL] Three-part conclusion: worth keeping / missing layer / top three fixes.
+
+\appendix
+% ============ Appendix: verifiable details ============
+% Reproducible stats: commit count and signature ratio, line counts, largest
+% files, command counts, test counts, allow/unwrap/silent-error counts with
+% locations. Every number must be reproducible locally.
+\section{核对细节附录（可查）}
+
+% [FILL] itemize, one reproducible stat per line.
+
+\end{document}

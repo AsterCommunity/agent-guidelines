@@ -1,0 +1,8 @@
+runtime/*
+review-packets/*
+!review-packets/README.md
+decisions/*
+!decisions/README.md
+!runtime/README.md
+*.pdf
+.DS_Store

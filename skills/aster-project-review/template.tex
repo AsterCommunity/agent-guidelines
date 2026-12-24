@@ -1,0 +1,256 @@
+% !TEX TS-program = tectonic
+%
+% Aster engineering-review report template (default, English placeholders).
+% Companion to the aster-project-review skill (SKILL.md, same directory).
+% For Chinese-language reports use template.zh.tex (same skeleton, Chinese
+% placeholder samples). The `% [FILL]` comments say what goes in each section.
+% Replace every placeholder before delivery. ASCII only inside
+% \code{} / \filepath{} / \ui{}.
+%
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.1cm, right=2.1cm, top=2.3cm, bottom=2.3cm}
+
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{mdframed}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+
+\definecolor{accent}{RGB}{32,92,130}
+\definecolor{warn}{RGB}{170,45,45}
+\definecolor{neutral}{RGB}{110,110,110}
+\definecolor{codebg}{RGB}{246,246,243}
+\definecolor{okgreen}{RGB}{24,120,72}
+
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent}
+
+% ---- Code / paths / identifiers ----
+% \code takes ASCII only; CJK inside renders as boxes (ctex monospace)
+\usepackage{url}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+% \ui for short identifiers: handles underscores and slashes without ugly breaks
+\newcommand{\ui}[1]{{\spaceskip=0.5\fontdimen2\font
+  \def\_{\textunderscore\allowbreak}%
+  \texttt{#1}}}
+\newcommand{\filepath}[1]{\code{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!25},
+  breaklines=true, columns=fullflexible,
+  keepspaces=true, showstringspaces=false,
+  xleftmargin=0.5em, xrightmargin=0.5em,
+  aboveskip=0.6em, belowskip=0.6em
+}
+
+\setlist{itemsep=0.2em, topsep=0.4em}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\sloppy
+
+% ---- Header/footer (replace <Project name> with the reviewed project's name) ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{neutral}<Project name> engineering review}
+\fancyhead[R]{\small\color{neutral}Against the Aster engineering standards}
+\fancyfoot[C]{\small\color{neutral}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---- Section titles ----
+\titleformat{\section}{\color{accent}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{accent}\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+
+% ---- Evidence box ----
+\newenvironment{evidencebox}{%
+  \begin{mdframed}[backgroundcolor=codebg, leftline=true,
+    linecolor=accent, linewidth=2.5pt, rightline=false,
+    innerleftmargin=0.8em, innerrightmargin=0.8em,
+    skipabove=0.8em, skipbelow=0.8em]%
+  \small\color{black!78}%
+}{\end{mdframed}}
+
+% ---- Verdict label: \grade{warn|okgreen|neutral}{verdict text} ----
+\newcommand{\grade}[2]{%
+  \begin{mdframed}[backgroundcolor=white, linecolor=#1,
+    linewidth=2.2pt, leftline=true, rightline=false,
+    innerleftmargin=0.8em, innerrightmargin=0.8em,
+    skipabove=0.6em, skipbelow=0.6em]%
+    \textbf{\color{#1}#2}%
+\end{mdframed}}
+
+% ---- Quote (reviewed project's README / comments, original language kept) ----
+\newenvironment{keepquote}{\begin{quote}\kaishu}{\end{quote}}
+
+% ---- Title: one-line verdict as main title, project + report nature below ----
+\title{\color{accent}\textbf{<one-line verdict, e.g. a working product on top of an unpaid engineering debt>}\\[0.5em]
+\large <Project name> --- reviewed against the Aster engineering standards\\[0.25em]
+\normalsize <optional: one line positioning this report for the maintainers>}
+\author{AptS:1548}
+\date{<YYYY-MM-DD>}
+
+\begin{document}
+\maketitle
+
+% ============ Evidence box ============
+% Required: repo URL, branch and HEAD, commit count, language line counts,
+% baseline files with their version dates, and the external-review declaration
+% (not a review of an Aster repository; does not imply AsterCommunity membership).
+\begin{evidencebox}
+\textbf{Evidence statement.} This report is based on the local \code{<branch>}
+branch of \code{<repo URL>} (\code{HEAD = <sha>}, <YYYY-MM-DD HH:MM>):
+<N> commits, <language line-count summary>. Every judgment below comes with a
+file path and line number plus the original code; nothing is asserted without evidence.
+
+\textbf{Baselines}: the AsterCommunity org-level engineering rules,
+\filepath{agent-guidelines/engineering-standards.md} (<version date>) and
+\filepath{common-rules.md} (<version date>). This is an \textbf{external
+comparative assessment} --- not a review of an Aster repository, and it does
+not imply the reviewed project is part of AsterCommunity.
+\end{evidencebox}
+
+\tableofcontents
+
+% ============ §1 What the project is ============
+% State what it does, in its own terms, plus core mechanisms; then "what it
+% does right" (praise needs file:line too), then the six-dimension verdict
+% table (verdict words: Pass / Fail / Missing, colored okgreen/warn/neutral).
+\section{What the project is}
+
+% [FILL] Positioning: language, stack, 2-4 core selling points (with mechanism names).
+% [FILL] Status: commit time span, release state, real-and-runnable or not.
+
+\subsection{What it does right}
+
+% [FILL] 3-4 positives, each with mechanism description and file:line. Acknowledge
+% good design before the debts.
+
+\subsection{Where it sits on the rubric}
+
+% [FILL] Six-dimension verdict table, keep the column structure and coloring:
+% product direction / code structure / tests / security & protocol /
+% factual accuracy / process guardrails
+\begin{longtable}{p{3.2cm}p{2.6cm}p{8.4cm}}
+\toprule
+\textbf{Dimension} & \textbf{Verdict} & \textbf{One-liner} \\
+\midrule
+Product direction & \textcolor{okgreen}{\textbf{Pass}} & <one-liner> \\
+Code structure & \textcolor{warn}{\textbf{Fail}} & <one-liner> \\
+Tests & \textcolor{warn}{\textbf{Fail}} & <one-liner> \\
+Security / protocol & \textcolor{warn}{\textbf{Fail}} & <one-liner> \\
+Factual accuracy & \textcolor{warn}{\textbf{Fail}} & <one-liner> \\
+Process guardrails & \textcolor{neutral}{\textbf{Missing}} & <one-liner> \\
+\bottomrule
+\caption{First-pass verdict on the six dimensions (evidence and remedies follow each section)}
+\end{longtable}
+
+% ============ §2 The five engineering questions ============
+% Fixed rhythm per question: evidence box (mdframed, real stats + file:line) →
+% diagnosis → before/after code comparison (lstlisting) → learning point
+% (one portable lesson; the report's narrative signature).
+% Questions: test-proof / error-birthplace / state-change order / ownership /
+% regression guardrails.
+\section{Engineering: writing decisions into code}
+
+That a product runs only proves it is right today. Engineering is what turns
+"why it was written this way at the time" into something the next maintainer
+can pick up without asking anyone or trusting anyone's memory. The Aster
+standard compresses this into two checkable sentences:
+
+\begin{keepquote}
+Every rule needs an owner with a brain: the compiler, the type system, a test,
+CI, a document --- in that order, strongest first.
+Code should let a reader understand and agree at a glance, not be patched
+until nobody reports errors anymore.
+\end{keepquote}
+
+% [FILL] Q1: does a test prove this logic is correct?
+% Evidence box (real test counts and distribution) → table of untested core
+% logic (logic / location / consequence) → learning point.
+
+% [FILL] Q2: is the error handled where it is born?
+% Current state (stringification / swallowed-error counts) → enum +
+% exhaustive-match target shape → learning point.
+
+% [FILL] Q3: how often, and in what order, does state change?
+% Implicit-state evidence (if chains) → State/Event/next()/Effects table-driven
+% shape → learning point.
+
+% [FILL] Q4: is the ownership of this file / function clear?
+% Oversized files and multi-duty types → learning point.
+
+% [FILL] Q5: who stops the regression next time?
+% Guardrail status (lint / CI / signatures) → enforcement order
+% (compiler > clippy > CI guard > docs/review) → learning point.
+
+% ============ §3 Per-dimension review ============
+% Expand the six verdict-table dimensions. Factual accuracy = README/doc claim
+% falsification; security = a findings table (finding / evidence & impact);
+% a genuinely good design gets its own \grade{okgreen} box.
+\section{Per-dimension review}
+
+% [FILL] Factual accuracy: doc claims vs implementation, README line + code line per item.
+% [FILL] Security & protocol correctness: findings table (finding / evidence & impact).
+% [FILL] Code structure & complexity: allow / mock / dual-track inventory.
+% [FILL] Error handling & runtime: swallowed errors, unwraps, bare threads, background tasks.
+% [FILL] Architecture & state: responsibility concentration and state sync; highlight via \grade{okgreen}.
+% [FILL] Process & compliance: signature ratio, conventional commits, LICENSE, CI coverage table.
+
+% ============ §4 Comparison against the Aster rules ============
+% Three columns: Aster rule / evidence (file:line) / advice (actionable).
+% Rule names come from engineering-standards.md wording — don't invent your own.
+\section{Comparison against the Aster rules}
+
+% [FILL]
+\begin{longtable}{p{4.6cm}p{4.4cm}p{4.6cm}}
+\toprule
+\textbf{Aster rule} & \textbf{Evidence} & \textbf{Advice} \\
+\midrule
+<rule name> & <file:line> & <action> \\
+\bottomrule
+\end{longtable}
+
+% ============ §5 Falsified claims ============
+% Only claims in public docs that disagree with the code. Each: where the
+% claim is, where the implementation is, and both fixes (implement it, or say
+% the truth). Sorted by severity; prefer fewer, real ones.
+\section{Falsified claims most worth fixing}
+
+% [FILL] One subsection per claim: claim location → actual implementation
+% (file:line) → the two possible fixes.
+
+% ============ §6 Seven transferable practices ============
+% From the positives and from Aster experience, action-first, stack-agnostic.
+\section{Seven transferable practices}
+
+% [FILL] Numbered list, one portable practice each.
+
+% ============ §7 Conclusion ============
+% One paragraph on what is worth keeping, one on the missing engineering
+% layer, then the three highest-priority fixes.
+\section{Conclusion: a product that runs, and a project that can be maintained}
+
+% [FILL] Three-part conclusion: worth keeping / missing layer / top three fixes.
+
+\appendix
+% ============ Appendix: verifiable details ============
+% Reproducible stats: commit count and signature ratio, line counts, largest
+% files, command counts, test counts, allow/unwrap/silent-error counts with
+% locations. Every number must be reproducible locally.
+\section{Appendix: verifiable details}
+
+% [FILL] itemize, one reproducible stat per line.
+
+\end{document}
