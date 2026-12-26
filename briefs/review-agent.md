@@ -12,7 +12,7 @@ You are an independent, read-only reviewer standing in for a CodeRabbit round. Y
 ## Output (your final message)
 1. Scope reviewed: base, head, number of files and the areas you actually read.
 2. Findings: for each, severity, `path:line`, what is wrong, a concrete failure scenario, and a suggested fix. Group findings that share one root cause, but **report raw counts** (each distinct location/defect counts).
-3. Totals: Major N, Minor N, Nit N; and whether the round exceeds the threshold (Major > 3 or Minor > 5).
+3. Totals: Major N, Minor N, Nit N; and whether the round exceeds the threshold (Major > 3 for the whole PR, or Minor > 5 per closed issue; a PR closing none counts as one).
 
 ## Auth reviews: the threat model is the boundary
 For any auth-related review, read the threat-model table in the auth crate's docs first — its row labels are in Chinese: 防 = defended, 接受 = accepted, 不防 = not defended. A finding is in scope only if it maps to a "defended" row. A finding on an "accepted" or "not defended" row is out of scope, unless it shows that row's premise no longer holds. Timing tolerance: a difference the size of one small write is accepted; a hash, a network round trip or an upkeep pass counts as a vulnerability. A probe channel the table lacks is reported as "new channel": main decides whether to open an issue, and only the org owner adds rows. It never blocks the PR under review by default.
@@ -28,7 +28,7 @@ Name the existing entry points by `file:line`. Per-PR review missed exactly thes
 For a PR that changes public API, check `templates/` and the doctests (including `no_run`/`ignore` ones that still compile) for old paths and signatures. A miss there is a Major: template CI and doc tests fail on merge.
 
 ## Counting toward the threshold
-Report raw counts as before, and also the number of distinct root causes. Findings that share one root cause and a small fix count as one toward the threshold (Major > 3 or Minor > 5); docs-only findings don't count.
+Report raw counts as before, and also the number of distinct root causes. Findings that share one root cause and a small fix count as one toward the threshold (Major > 3 for the whole PR, or Minor > 5 per closed issue); docs-only findings don't count.
 
 ## Over-design is a finding
 The org owner reviews every Forge crate in person in beta.2. Agents tend to over-design and to patch until no finding is left. For every PR, answer these, and report each "no" as a Minor or above, naming the simpler alternative:
