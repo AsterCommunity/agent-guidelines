@@ -6,10 +6,11 @@ Process modes used by AsterCommunity agent teams. Each file describes one mode. 
 | --- | --- | --- |
 | Lead mode | Work is large enough to split across several agents | [lead-mode.md](lead-mode.md) |
 | Fast-fix mode | A related set of issues can land in one review cycle | [fast-fix-mode.md](fast-fix-mode.md) |
+| Safe fast-fix mode | A fast-fix PR must pass CI and full local validation on the final head before merge | [safe-fast-fix-mode.md](safe-fast-fix-mode.md) |
 | AFK mode | The maintainer is away and work continues on branches | [afk-mode.md](afk-mode.md) |
 | Stacked PRs | One change depends on another change that is not merged yet | [stacked-prs.md](stacked-prs.md) |
 
-Modes combine. A lead in fast-fix mode can open stacked PRs while the maintainer is AFK.
+Modes combine. A lead in fast-fix or safe fast-fix mode can open stacked PRs while the maintainer is AFK. Safe fast-fix is fast-fix plus a hard CI gate; use plain fast-fix when CI may lag.
 
 These files describe process. Project standards and briefs add technical requirements. If a brief conflicts with this folder, the coordinator stops and asks the maintainer.
 
