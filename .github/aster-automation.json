@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AsterCommunity/aster-automation/main/schema.json",
+  "version": 1,
+  "gate": {
+    "name": "PR Gate",
+    "commentMarker": "<!-- agent-guidelines-ci-diagnostics -->",
+    "incidentMarkerPrefix": "agent-guidelines-ci-incident",
+    "runningLabel": "CI: Running",
+    "passedLabel": "CI: Passed"
+  },
+  "readiness": {
+    "name": "PR Readiness",
+    "commentMarker": "<!-- agent-guidelines-pr-readiness -->",
+    "requiredChecks": [],
+    "requireResolvedThreads": true,
+    "requireApproval": false,
+    "highRiskLabel": "Risk: High"
+  },
+  "aiAttribution": {
+    "policyPath": ".github/ai-policy.md",
+    "optOutLabel": "Review: Ignore"
+  },
+  "contributorNotice": {
+    "noticePath": ".github/contributor-notice.md"
+  },
+  "labels": {
+    "definitions": {
+      "CI: Failure": {
+        "color": "D73A4A",
+        "description": "Tracks a reproducible default-branch or scheduled CI failure"
+      },
+      "CI: Infrastructure": {
+        "color": "5319E7",
+        "description": "CI failure appears to originate from runner or external infrastructure"
+      },
+      "CI: Flaky": {
+        "color": "D4C5F9",
+        "description": "The same CI failure fingerprint has recurred across runs"
+      },
+      "CI: Running": {
+        "color": "FBCA04",
+        "description": "A pull request has required CI workflows that have not reached a terminal state"
+      },
+      "CI: Passed": {
+        "color": "0E8A16",
+        "description": "All required CI workflows passed for the current pull request head"
+      },
+      "Review: Ignore": {
+        "color": "BFDADC",
+        "description": "Skips the AI-attribution review for this pull request (org setting: !Review: Ignore)"
+      }
+    },
+    "rules": [],
+    "applicability": {}
+  },
+  "workflows": [],
+  "linkedIssues": {
+    "priorityPrefix": "Priority: ",
+    "statusPrefix": "Status: ",
+    "waitLabel": "Wait For PR",
+    "readyLabel": "Status: Ready",
+    "inProgressLabel": "Status: In Progress",
+    "mergedLabel": "Merged",
+    "mergedPullLabelsToRemove": [
+      "Status: In Progress",
+      "Status: Needs Decision"
+    ],
+    "trackingPattern": "^Tracking-Issue:\\s*#(\\d+)\\s*$"
+  },
+  "incidents": {
+    "failureLabel": "CI: Failure",
+    "infrastructureLabel": "CI: Infrastructure",
+    "recoverySuccesses": 2,
+    "flakyLabel": "CI: Flaky",
+    "flakyOccurrences": 3
+  },
+  "dashboard": {
+    "marker": "<!-- agent-guidelines-milestone-dashboard -->",
+    "title": "Release readiness dashboard",
+    "milestones": []
+  },
+  "diagnosticHints": []
+}
