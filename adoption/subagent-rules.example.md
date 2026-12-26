@@ -13,7 +13,7 @@ Read first, in order:
 - Own target dir: `export CARGO_TARGET_DIR=<per-agent target> CARGO_INCREMENTAL=0` (suffix given in your prompt).
 - If adopting unreleased Forge through a consumer patch: pass `--config <forge-patch.toml>` to EVERY cargo command (it patches every `aster_forge_*` crate to the pinned consumer checkout). `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow` is needed for resolution.
 - `df -h /` before every build. Below 40 GB free: start no new build, tell the lead.
-- **Never commit a `Cargo.lock` resolved through the patch.** Before every push, `git diff origin/master -- Cargo.lock` must be empty for your branch. The PR body gets a section "Lockfile: regenerated after Forge publishes".
+- **Never commit a `Cargo.lock` resolved through the patch.** Before every push, `git diff origin/<default> -- Cargo.lock` must be empty for your branch. The PR body gets a section "Lockfile: regenerated after Forge publishes".
 
 ## Hard rules
 - **Never spawn sub-agents of your own** (the per-product agent cap counts nested agents). Do the work yourself; if you need more hands, ask the lead.
