@@ -27,3 +27,7 @@ Three directories hold campaign-specific material and are kept out of git; each 
 - `runtime/` — scratch for running agents: build logs, patch configs, command transcripts.
 - `review-packets/` — per-crate review snapshots for the Forge beta.2 crate-by-crate review (one `<crate>.md` + `<crate>.items.md` pair per crate; format documented in its stub).
 - `decisions/` — decision records referenced by round-specific briefs. The durable rules they produced already live in the standards files.
+
+## License
+
+This repository's content is licensed [CC-BY-4.0](LICENSE) (Creative Commons Attribution 4.0 International).

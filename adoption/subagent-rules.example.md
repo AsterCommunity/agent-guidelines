@@ -3,8 +3,8 @@
 This is a skeleton for the per-product `subagent-rules.md` a product lead writes during a Forge adoption round. Copy it, fill the placeholders, and hand the result to each sub-agent with its issue list. The product lead owns the filled file; this example stays generic on purpose — nothing product-specific belongs in this repository.
 
 Read first, in order:
-1. `engineering-standards.md` (same directory) — the standard every agent follows; it wins over any line below.
-2. `common-rules.md` (same directory) — Git/PR safety, validation, review rules.
+1. `../engineering-standards.md` (repository root) — the standard every agent follows; it wins over any line below.
+2. `../common-rules.md` (repository root) — Git/PR safety, validation, review rules.
 3. The product repo's root `AGENTS.md` in your worktree, plus the docs it routes you to. Follow it.
 4. Your issue bodies (`gh issue view <n> -R <org>/<repo>`).
 
@@ -13,7 +13,7 @@ Read first, in order:
 - Own target dir: `export CARGO_TARGET_DIR=<per-agent target> CARGO_INCREMENTAL=0` (suffix given in your prompt).
 - If adopting unreleased Forge through a consumer patch: pass `--config <forge-patch.toml>` to EVERY cargo command (it patches every `aster_forge_*` crate to the pinned consumer checkout). `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow` is needed for resolution.
 - `df -h /` before every build. Below 40 GB free: start no new build, tell the lead.
-- **Never commit a `Cargo.lock` resolved through the patch.** Before every push, `git diff origin/master -- Cargo.lock` must be empty for your branch. The PR body gets a section "Lockfile: regenerated after Forge publishes".
+- **Never commit a `Cargo.lock` resolved through the patch.** Before every push, `git diff origin/<default> -- Cargo.lock` must be empty for your branch. The PR body gets a section "Lockfile: regenerated after Forge publishes".
 
 ## Hard rules
 - **Never spawn sub-agents of your own** (the per-product agent cap counts nested agents). Do the work yourself; if you need more hands, ask the lead.
@@ -33,6 +33,6 @@ Read first, in order:
 
 ## PRs
 - Draft only. Title: English conventional; stacked PRs end with `(stack from #N)`. Body starts with four lines — **What changed / Product impact / Risk / Conclusion** — then `Closes #<issue>` lines, implementation vs test line counts, the lockfile section, a "Local review" section, and CHANGELOG notes if user-visible (update every language variant under the unreleased section).
-- About 3k implementation lines per PR at most (tests not counted). If you will exceed it, tell the lead before splitting.
+- No fixed line cap; bundle issues by theme or crate (fast-fix mode, engineering-standards §1.8). Split only when the parts conflict, need a different reviewer, or the lead asks. The body lists implementation and test line counts.
 - One local review round on the committed branch before calling it ready; relay findings and fix them like any other review round.
 - Never merge, never mark ready. The lead and the org owner decide what happens next.

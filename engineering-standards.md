@@ -1,6 +1,6 @@
 # Engineering standards for AsterCommunity agents (2026-12-12)
 
-Every implementation, review, build and product agent reads this file before its brief and follows it. It collects the settled decisions of the beta.1 rounds and what they taught us. It wins over older lines in `common-rules.md`, which stays as the procedural log (build protocol, labels, history). A brief may add to these rules. If a brief contradicts them, stop and ask main.
+Every implementation, review and product agent reads this file before its brief and follows it. It collects the settled decisions of the beta.1 rounds and what they taught us. It wins over older lines in `common-rules.md`, which stays as the procedural log (labels, history, and rules not repeated above). A brief may add to these rules. If a brief contradicts them, stop and ask main.
 
 The org owner will review every Forge crate in person during beta.2. Write code that a careful human reviewer can read in one pass and agree with. **Over-design and code that's merely "patched until no finding is left" are the failures we see most often from agents.** Section 1 exists for that reason.
 
@@ -28,13 +28,13 @@ The org owner will review every Forge crate in person during beta.2. Write code 
 
 - **One best API.** No near-duplicates, twin constructors (`foo` / `foo_with_x` / `foo_after`), shims, aliases or deprecated paths. When a better design exists, replace the old one and migrate every caller. Before 1.0, a breaking change is fine; the CHANGELOG states each break.
 - **Consumer first.** Before implementing, write sketches of the real Drive and Ygg call sites into the issue or PR body. After the merge, the products compile against master.
-- **Every public item names its call site.** Run `scripts/ci/public-api-count.py <crate> --base "$(git merge-base origin/master HEAD)"` (#731, on master since 2026-12-12) and put the delta under "Adoption cost (#691)".
+- **Every public item names its call site.** Run `uv run --locked scripts/ci/public-api-count.py <crate> --base "$(git merge-base origin/master HEAD)"` (#731, on master since 2026-12-12) and put the delta under "Adoption cost (#691)".
 - **Enums over bools** for any value with domain meaning (#687): parameters, returns and fields that are not persisted columns. Name variants for the answer (`Claimed` / `NotClaimed`, `Exists` / `Missing`). Add `#[must_use]` where ignoring the value is a bug. A variant name never collides with prelude names (`CommitRisk::Clear`, not `None`). No `Default` on a risk-like enum.
 - **Typed errors.** Each implementation maps its own cases where the value is built; never rewrite an error afterwards, and never classify by message text. Products match exhaustively, so don't add `#[non_exhaustive]` to escape that: a new variant is a breaking change and is listed as one. A bug in the product's registry or configuration is a registry or startup error, never the validation error a product maps to 400 (#714).
 - **No third-party types in public signatures** unless they are the point of the crate. Use a Forge newtype (#729: `String` headers, not `cookie::Cookie`).
 - **Function pointers before `Box<dyn Fn>`.** A boxed closure needs a stated reason.
 - **No hooks on shared types for a single implementation.** Protocol enums hold only protocol values plus `Other`.
-- **Lists:** `aster_forge_api::CursorPage` is the one page shape: `items`, `total` and `next_cursor`, read in one snapshot. the page size is an `aster_forge_api::PageLimit` (built once, in the handler, from the request and the endpoint's maximum; a store tightens it with `at_most`), and `cursor: Option<&C>`. The exception is `AccountStore::page_in` + `count_in` (#504).
+- **Lists:** `aster_forge_api::CursorPage` is the one page shape: `items`, `total` and `next_cursor`, read in one snapshot. The page size is an `aster_forge_api::PageLimit` (built once, in the handler, from the request and the endpoint's maximum; a store tightens it with `at_most`), and `cursor: Option<&C>`. The exception is `AccountStore::page_in` + `count_in` (#504).
 - **Identifiers** use reverse DNS (`com.astercosm.<product>.<x>`) through `ReverseDns`.
 - **Configuration TOML toggles stay `bool`.**
 
@@ -83,10 +83,10 @@ The org owner will review every Forge crate in person during beta.2. Write code 
 - **Never merge.** The org owner merges, or labels a PR `Review: Human Approved` and main merges it after checking the head. Only the org owner merges in Drive and Ygg.
 - **Review threshold.** Count distinct root causes. Same-cause findings with small fixes count as one, and docs-only findings don't count. Stop and report to main if one round has Major > 3 for the whole PR, or Minor > 5 × the number of issues the PR closes (a fast-fix PR closing three issues stops above 15 Minor; a PR closing none counts as one).
 - **Validation before calling a head ready:**
-  - `cargo fmt`;
-  - clippy `-D warnings` on `+stable` and `+1.95.0`, for every feature alone and the combinations the test sets use;
+  - `cargo fmt --all -- --check`;
+  - clippy `-D warnings` on `+stable` and the repository's MSRV (its `Cargo.toml` `rust-version`: `+1.95.0` in Forge, Drive and Ygg, `+1.99.1` in ACME), for every feature alone and the combinations the test sets use;
   - the touched test plans, checking each plan's own exit code (never `| tail`);
-  - every `scripts/ci/check-*.py` (runtime isolation last), and `crate-test-plan.py --check`;
+  - every `scripts/ci/check-*.py` (runtime isolation last), and `uv run --locked scripts/ci/crate-test-plan.py --check`;
   - the docs build.
 - **Report** in Chinese to main. Lead with the worktree, issue and boundary. Then: what changed, product impact, risk, exit codes, head SHA. Name anything you skipped.
 
@@ -105,7 +105,7 @@ The org owner will review every Forge crate in person during beta.2. Write code 
 | A concurrent `git gc` emptied the shared object store (12-07) | No gc in any worktree; push early |
 | An agent removed five other agents' containers by diffing names (12-11) | Remove by checkout label only |
 | Master turned red after two auth PRs merged one after another (12-11) | After merges, compile on the new master; stacked PRs re-validate |
-| `| tail` hid a failing test plan | Check each plan's own exit code |
+| `\| tail` hid a failing test plan | Check each plan's own exit code |
 | An `--amend` without `-a` shipped placeholder text (#722) | `git status` is clean before every push |
 | A "set aside in memory" design for bad rows starved lanes, overflowed bind limits and needed a restart (#710) | Bad data is bounded, persistent and visible, and the predicate is only an optimization |
 | A guard was patched three times for bypasses (#726) | State the guard's scope; stop chasing contrived bypasses |

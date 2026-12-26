@@ -1,7 +1,7 @@
 ---
 name: aster-project-review
 description: "Review any project against the Aster engineering standards and produce a compiled Chinese-language LaTeX report (tectonic). 触发词:审查这个项目、用 Aster 标准评价、工程评审、对照 Aster 标准、写审查报告、aster-project-review。Supports parallel recon agents and single-contributor attribution analysis."
-version: 1.1.0
+version: 1.1.1
 ---
 
 # Aster Project Review — external engineering-review pipeline
@@ -47,7 +47,7 @@ The requester may pick a level; the default is **strict**:
   - For every dimension additionally ask "does a mechanical guard enforce this" (compiler / lint / CI / guard script); a contract clause with no guard starts at nit, and three of a kind escalate to minor.
   - The recon-agent brief states the level explicitly: strictest, blunt wording allowed, severity ratcheted, no padding but nothing overlooked.
 
-## The six-stage pipeline
+## The pipeline
 
 ### Stage 0: read the baselines and the template
 Read both baseline files plus the template tex — `template.tex` by default, `template.zh.tex` when the report body will be Chinese. The template is a skeleton: each section carries `% [FILL]` comments saying what goes there, and angle-bracket placeholders are replaced with real content. It guarantees the full structure: evidence box (HEAD / commit count / line counts / baselines / external-review declaration) → TOC → §1 what the project is (what it does right + six-dimension verdict table) → §2 the five engineering questions (each: evidence box + before/after code comparison + learning point) → §3 per-dimension review (grade boxes) → §4 the Aster-rules comparison table (rule / evidence / advice) → §5 falsified claims → §6 seven transferable practices → §7 conclusion → appendix (verifiable details). Run `tectonic` once on the untouched skeleton first to confirm it compiles.
@@ -153,7 +153,7 @@ When the requester asks to evaluate a narrative like "the product's failures wer
 
 ## Before delivery: prose polish (mandatory)
 
-After the body is written and compiles, **run the following two skills in order — not skippable, and "no time / small change" is not an excuse**; only an explicit waiver from the requester lifts this:
+After the body is written and compiles, **run the following two skills in order — not skippable, and "no time / small change" is not an excuse**; only an explicit waiver from the requester lifts this. They are user-installed Claude skills (`~/.claude/skills/no-ai-slop`, `~/.claude/skills/humanizer-zh`), not shipped with this repository; where they are not installed, apply the checks below by hand:
 
 1. **`/no-ai-slop`** (detection mode): sweep the `.tex` body for AI tells — stacked "not X but Y" constructions, forced triads, dash overuse, hollow summaries ("this isn't just… it's…"), marketing adjectives (扎实/卓越/教科书级 — unless quoting the reviewed report). Rewrite or delete; facts and file:line stay untouched.
 2. **`/humanizer-zh`**: polish the Chinese section by section — remove template phrasing, repeated wording and AI cadence; keep the reviewer's critical edge, the verdict boxes' hard lines, and the "learning point" teaching voice — those three are style assets, don't sand them off.
