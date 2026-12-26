@@ -19,6 +19,6 @@ This repository is the source of truth for AsterCommunity's agent rules: what im
 ## Hard lines
 
 - Every commit is GPG-signed, with an English conventional-commit message and no AI attribution anywhere.
-- Never merge, never push to master: the org owner merges, or applies `Review: Human Approved` for the coordinator to merge.
+- Never merge, never push to the default branch: the org owner merges, or applies `Review: Human Approved` for the coordinator to merge.
 - No personal identity information in public text; keep security-vulnerability wording neutral.
-- Changes to the LaTeX template (`skills/aster-project-review/template.tex`) must pass a clean `tectonic` compile before being committed.
+- Changes to the LaTeX templates (`skills/aster-project-review/template.tex` and `template.zh.tex`) must pass a clean `tectonic` compile before being committed.

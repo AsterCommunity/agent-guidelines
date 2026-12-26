@@ -26,7 +26,7 @@ Fast-fix mode changes how many issues fit in one PR. It does not lower any accep
 
 - Every issue's acceptance items are met.
 - Tests are complete, including boundary cases and failure paths. Tests do not count toward a line target.
-- On-disk format compatibility follows the project's rule. At present ACME reads files written by the latest released version and keeps one conversion function marked `// TODO(v0.1.0-beta.1)`; older formats have no compatibility path. Breaking API changes are listed in the changelog.
+- On-disk format compatibility follows the project's rule. At present ACME reads the v0.1.0-alpha.4 files read-only (account and issuance journals v1) and marks every legacy conversion path `// TODO(v0.1.0-beta.1)`; older formats have no compatibility path. Breaking API changes are listed in the changelog.
 - A review round stops for a decision when it finds more than 3 Major findings for the whole PR, or more than 5 Minor findings per closed issue. Count distinct root causes; documentation-only findings do not count. A PR closing three issues may have up to 15 Minor findings; eight distinct Minor root causes still stop it.
 - Review fixes that add a new mechanism go into a follow-up PR stacked on the original, not into an endless patch round.
 - The maintainer approves every merge. Only the maintainer merges in AsterDrive and AsterYggdrasil unless they explicitly name a PR for the coordinator to merge.
