@@ -34,8 +34,9 @@ Read the repo root and crate `AGENTS.md`, the Forge RFCs (`docs/src/content/docs
 - **Squash** relative to `git merge-base HEAD origin/master`, never with `reset --soft origin/master`; before every push check that `git diff --stat origin/master...HEAD` lists only in-scope files.
 - Never delete a branch an open PR targets. Stacked PR titles end with `(stack from #N)`.
 - **Conflicts: never rebase/force-push.** Run `git merge --no-ff origin/<base>`, resolve, and commit `chore: resolve conflicts with <base> (#<PR that caused them>, ...)` with one body line per file saying how it was resolved. Conflicting PRs get no CI, so do this promptly.
-- **Never depend on `cd` in a multi-step git command.** Use `git -C <absolute path>` for every step.
-- **Never run `git gc`, `repack`, `prune` or `maintenance`** in any worktree; object stores are shared between worktrees.
+- **Never depend on `cd` in a multi-step git command.** Use `git -C <absolute path>` for every step. [lessons: bare-cd]
+- **Never run `git gc`, `repack`, `prune` or `maintenance`** in any worktree; object stores are shared between worktrees. [lessons: shared-git-gc]
+- **Never check out in another agent's worktree.** A build checkout left on a detached mutant commit inside an implementer's worktree can receive a follow-up commit; stay in your own worktree and run git with `git -C` on its absolute path. [lessons: worktree-intrusion]
 - **GPG signatures**: every commit is signed — merges, conflict resolutions, squashes, rebases, `git commit-tree` included. Never use `--no-gpg-sign`; `git commit-tree` ignores `commit.gpgsign`, so always pass `-S`. Before pushing, run `git log --format='%h %G?' origin/master..HEAD`; every commit you created must show `G`. If signing fails, stop and report.
 - **Merges**: never merge, never push to master. The org owner merges (or labels a PR `Review: Human Approved`, which main merges after checking the head).
 
@@ -71,11 +72,12 @@ Read the repo root and crate `AGENTS.md`, the Forge RFCs (`docs/src/content/docs
 ## Coordination
 
 - **Forge API process**: (1) before implementing a Forge API, write sketches of the real product call sites into the issue or PR body and make sure every product can use the API as-is; (2) every doc claim is backed — "X uses this" has a test or example for X, "a helper follows" cites its tracking issue; (3) after a large Forge PR merges, main has the products compile against master through the consumer patch so gaps surface at once.
-- **Breaking Forge merges**: main tells the product leads before bumping the consumer checkout; leads hold their stacks until they have adapted.
+- **Breaking Forge merges**: main tells the product leads before bumping the consumer checkout; leads hold their stacks until they have adapted. [lessons: consumer-queue]
 - **No nested spawning**: sub-agents never start their own agents or helpers. Only main and the product leads spawn, and they stay within the cap.
+- **Build in your own session agent**: the dedicated build-agent queue is retired; each agent builds in its own session, isolated per worktree. [lessons: build-queue-protocol]
 - **Relaunch after a restart**: an agent a session restart stopped and that can't be resumed is relaunched directly for the same approved work, including a lead's sub-agents; the replacement gets a transcript digest and commits the uncommitted files first. Never two agents on one branch; the limit of 8 code-changing agents stays. An agent the org owner stopped on purpose, or new work, still needs the org owner.
 - **Product-repo merges (Drive, Ygg)**: nobody but the org owner merges there; the org owner reads every PR and decides the merge order first. Leads prepare the list: each PR, what it does, its state, and a proposed order.
-- **Containers: remove only your own.** `aster-test-*` containers are reusable, with fixed names per hash — a container's uptime says nothing about whether it's idle. Remove a container only if it carries your worktree's checkout label (`com.astercosm.forge.test.checkout`): list with `docker ps -a --format '{{.ID}} {{.Label "com.astercosm.forge.test.checkout"}}'` and match your worktree path exactly (equal to the root, or the root plus `/`); remove with `docker rm -f -v` by exact name, never by name prefix, never named volumes, never `k8s_*`. Report a container count only from that command's output. A container whose checkout path no longer exists anyone may remove. [lessons: container-prefix-match, container-uptime, container-count-lying, container-volumes]
+- **Containers: remove only your own.** `aster-test-*` containers are reusable, with fixed names per hash — a container's uptime says nothing about whether it's idle. Remove a container only if it carries your worktree's checkout label (`com.astercosm.forge.test.checkout`): list with `docker ps -a --format '{{.ID}} {{.Label "com.astercosm.forge.test.checkout"}}'` and match your worktree path exactly (equal to the root, or the root plus `/`); remove with `docker rm -f -v` by exact name, never by name prefix, never named volumes, never `k8s_*`. Report a container count only from that command's output. A container whose checkout path no longer exists anyone may remove. [lessons: container-prefix-match, container-uptime, container-count-lying, container-volumes, container-sprawl]
 
 ## Rebuilds and re-reviews after a stack moves
 
