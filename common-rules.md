@@ -67,6 +67,7 @@ Read the repo root and crate `AGENTS.md`, the Forge RFCs (`docs/src/content/docs
 - **CodeRabbit is opt-in**: nothing is reviewed remotely unless a PR carries `Review: CodeRabbit` (apply it before marking ready, only when main asks). After the org owner approves a PR merged without a remote review, apply `Review: Human Approved`; such PRs are merged by main (head unchanged, not draft, no conflicts).
 - **Report** in four lines (what changed / product impact / risk / conclusion), starting with worktree / issue / boundary and the head SHA from `git rev-parse`. Name exactly what you ran and what you didn't — never "all tests pass".
 - **Size**: fast-fix mode is the default (engineering-standards §1.8): one PR may close several issues, no fixed line cap; the PR body lists implementation vs test lines.
+- **Safe fast-fix**: a fast-fix PR that must be green before merge — CI green on the final head and every required fmt, clippy and test check run locally on that head; see `modes/safe-fast-fix-mode.md`.
 
 ## Coordination
 

@@ -2,6 +2,8 @@
 
 Fast-fix mode is the default for AsterCommunity repositories. One PR may close several related issues when they share a theme or a crate. There is no fixed line cap for the PR.
 
+When a red default branch would block other work or the maintainer asks for it, use [safe fast-fix mode](safe-fast-fix-mode.md): the same bundling, plus a hard gate that CI is green and every fmt, clippy and test check was run on the final head before merge.
+
 ## When to bundle
 
 Bundle issues when they touch the same area, share a review path, or would otherwise repeat the same setup and checks. Split a PR only when the parts conflict with each other, need different reviewers, or the maintainer asks for a split.

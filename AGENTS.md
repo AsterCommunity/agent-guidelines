@@ -4,7 +4,7 @@ This repository is the source of truth for AsterCommunity's agent rules: what im
 
 1. **`engineering-standards.md` — wins over every other file on conflict.** Briefs and this file may add rules; they may never subtract.
 2. `common-rules.md` — procedural rules in force: Git/PR safety, validation, review thresholds, GPG, containers, shell pitfalls; one-line incident history under Lessons.
-3. `modes/` — lead / fast-fix / AFK / stacked PRs; required reading for leads and coordinators.
+3. `modes/` — lead / fast-fix / safe fast-fix / AFK / stacked PRs; required reading for leads and coordinators.
 4. `briefs/review-agent.md` — the read-only substitute-review protocol (a stand-in for one CodeRabbit round).
 5. `adoption/subagent-rules.example.md` — the skeleton a product lead fills in for each sub-agent.
 6. `skills/aster-project-review/` — the external engineering-review skill (SKILL.md + LaTeX template).

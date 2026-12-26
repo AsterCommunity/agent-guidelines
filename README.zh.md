@@ -12,7 +12,7 @@ AsterCommunity 组织交给编码 agent 的规则——实现、review 与协调
 |---|---|---|
 | `engineering-standards.md` | **每个 agent,第一个读** | 合并后的代码与流程标准(简洁优先、Forge 范围、API、状态、测试、风格、流程、共享机器、教训) |
 | `common-rules.md` | 每个实现 agent | Git/PR 安全、验证、review 阈值、GPG、容器、shell 坑 |
-| `modes/` | lead 与 coordinator | 工作模式:lead、fast-fix、AFK、stacked PRs |
+| `modes/` | lead 与 coordinator | 工作模式:lead、fast-fix、safe fast-fix、AFK、stacked PRs |
 | `briefs/review-agent.md` | 只读代审 agent | 替代一轮评审:严重度、原始计数、阈值 |
 | `adoption/subagent-rules.example.md` | 产品 lead(Drive、Ygg、ACME) | 给 sub-agent 写规则时填的骨架示例 |
 | `TODO/` | 所有人 | 尚未采纳的提案 |
