@@ -105,7 +105,7 @@ The org owner will review every Forge crate in person during beta.2. Write code 
 | A concurrent `git gc` emptied the shared object store (12-07) | No gc in any worktree; push early |
 | An agent removed five other agents' containers by diffing names (12-11) | Remove by checkout label only |
 | Master turned red after two auth PRs merged one after another (12-11) | After merges, compile on the new master; stacked PRs re-validate |
-| `| tail` hid a failing test plan | Check each plan's own exit code |
+| `\| tail` hid a failing test plan | Check each plan's own exit code |
 | An `--amend` without `-a` shipped placeholder text (#722) | `git status` is clean before every push |
 | A "set aside in memory" design for bad rows starved lanes, overflowed bind limits and needed a restart (#710) | Bad data is bounded, persistent and visible, and the predicate is only an optimization |
 | A guard was patched three times for bypasses (#726) | State the guard's scope; stop chasing contrived bypasses |
