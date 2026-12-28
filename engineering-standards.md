@@ -92,7 +92,8 @@ The org owner will review every Forge crate in person during beta.2. Write code 
 
 ## 8. Shared machine
 
-- Use one `CARGO_TARGET_DIR` per worktree, under `~/.cache/forge-targets/<name>`, with `CARGO_INCREMENTAL=0` and `CARGO_BUILD_JOBS=6`. Build only the crates you touch. Delete your target after pushing.
+- Use one `CARGO_TARGET_DIR` per worktree, under `<workspace>/.target_dir/<name>` (relative to the workspace root), with `CARGO_INCREMENTAL=0` and `CARGO_BUILD_JOBS=6`. Build only the crates you touch. Delete your target after pushing.
+- Keep all build outputs and worktrees inside the workspace directory. New worktrees live beside the repos at `<repo>-wt/<branch>` under the workspace root (for example `AsterForge-wt/feat/foo`), not under `.worktrees/` or `.claude/worktrees/`.
 - Check `df -h /` before every build. Forge stops below 30 GB and products below 40 GB; tell main.
 - **Containers:** remove only the ones carrying your own `com.astercosm.forge.test.checkout` label (`docker rm -f -v`). Never remove by name prefix, and never prune named volumes.
 - Run shell loops under `bash -c`, because zsh doesn't word-split.
