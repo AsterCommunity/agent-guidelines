@@ -10,6 +10,7 @@ One file wins on conflict: `engineering-standards.md`. Product repo `AGENTS.md` 
 |---|---|---|
 | `engineering-standards.md` | **every agent, first** | the consolidated code and process standard (simplicity first, Forge scope, API, state, tests, style, process, shared machine, lessons) |
 | `common-rules.md` | every implementation agent | Git/PR safety, validation, review thresholds, GPG, containers, shell pitfalls |
+| `docs-writing.md` | every agent writing or rewriting product docs | the docs voice standard distilled from the Drive docs (reader-task framing, voice rules with examples, page patterns, homepage order, zh/en sync) |
 | `modes/` | leads and coordinators | working modes: lead, fast-fix, safe fast-fix, AFK, stacked PRs |
 | `briefs/review-agent.md` | read-only substitute reviewers | stand-in for a review round: severity, raw counts, threshold |
 | `adoption/subagent-rules.example.md` | product leads (Drive, Ygg, ACME) | skeleton for the per-product rules handed to each sub-agent |
