@@ -88,6 +88,7 @@ The org owner will review every Forge crate in person during beta.2. Write code 
   - the touched test plans, checking each plan's own exit code (never `| tail`);
   - every `scripts/ci/check-*.py` (runtime isolation last), and `uv run --locked scripts/ci/crate-test-plan.py --check`;
   - the docs build.
+- **Docs and CHANGELOG move with the change.** Before calling a head ready, update every document the change makes stale: the `Unreleased` `CHANGELOG.md` and its translation pair (`CHANGELOG.zh.md`), the user docs (`docs/`), `developer-docs/`, route, configuration and error references, example configs, and the repository `AGENTS.md` when its architecture, commands or rules changed. Any change to behavior, API, configuration, CLI, release artifacts or user-facing UI gets an `Unreleased` CHANGELOG entry in every language the repository keeps; if no entry is needed, say why in the PR body (`No CHANGELOG entry: <reason>`). Bilingual docs change both languages in the same PR and keep the same entries and facts; a missing translation, a stale path or a removed identifier left in one language is a finding, not a follow-up. Follow `docs-writing.md` for docs prose. A PR that leaves required docs or the CHANGELOG stale is not ready; run the docs build and doc guards, and name the updated docs and CHANGELOG files in the report (or state why none changed).
 - **Report** in Chinese to main. Lead with the worktree, issue and boundary. Then: what changed, product impact, risk, exit codes, head SHA. Name anything you skipped.
 
 ## 8. Shared machine
